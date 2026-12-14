@@ -53,3 +53,7 @@ docker build -f docker/pyt_vllm.ubuntu.amd.Dockerfile -t mad-vllm .
 - Requires Docker and AMD ROCm (or compatible) GPU drivers.
 - Large model downloads and container images; first build is slow.
 - Some recipes use experimental frameworks (SGLang disaggregation, etc.).
+
+## CI policy
+
+Never use GitHub Actions in this project. Do not create or commit `.github/workflows/` files, ever. If automation is needed, run it locally.
