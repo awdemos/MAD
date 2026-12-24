@@ -1,31 +1,40 @@
 # MAD - Model Automation and Dashboarding
 
+MAD is a collection of model definitions, Dockerfiles, and run scripts for executing AI training and inference workloads on AMD Instinct GPUs and collecting performance results. Workloads are described in `models.json`, and each one is normally launched with the separate `madengine` command line tool, which builds a container per model and writes performance output.
+
 ## Overview
 
-MAD is a platform that consists of curated list of AI models that allow us to run on various GPU architectures seamlessly while tracking performance and generating dashboards for insights.
+MAD keeps a curated list of AI models that can be run across GPU architectures in a consistent way, while tracking performance and feeding the results into dashboards. Each entry pairs a Dockerfile with a script directory so the same workload can be built and executed the same way on any host.
 
 ## Blueprints
 
-This repository provides state-of-the-art deep learning recipes for training, inference and easy deployment on AMD Instinct GPUs.
-Below are blueprints of supported models along with their documentation.
+Each blueprint is a documented workload recipe. The `benchmark/` entries have their own README with setup and run details.
 
 | Blueprint | Description | Models |
 |-----------|-------------|--------|
-| [**Kimi-K3 inference (vLLM / SGLang / ATOM)**](benchmark/kimi_k3/README.md) | Kimi-K3 (2.8T) day-0 inference on MI350X/MI355X across three frameworks | [moonshotai/Kimi-K3](https://huggingface.co/moonshotai/Kimi-K3) |
-| [**xDiT diffusion inference**](benchmark/xdit/README.md) | Diffusion Transformer inference using xDiT | FLUX.1, FLUX.1 Kontext, FLUX.2, FLUX.2 Klein, HunyuanVideo, HunyuanVideo 1.5, LTX-2, Stable Diffusion 3.5, Wan 2.1, Wan 2.2, Z-Image Turbo |
-| [**JAX MaxText training**](benchmark/jax_maxtext/README.md) | Train LLMs on AMD Instinct GPUs using JAX MaxText | Llama 2 7B/70B, Llama 3/3.1 8B/70B, Llama 3.1 405B, Llama 3.3 70B, DeepSeek-V2-lite 16B, Mixtral-8x7B |
-| [**vLLM inference**](benchmark/vllm/README.md) | LLM Inference with vLLM on AMD Instinct GPUs | DeepSeek-R1, gpt-oss-20b/120b, Kimi-K3, Llama-2-70b, Llama-3.1-8b/405b, Llama-3.3-70b, Llama-4-Scout/Maverick, Mixtral-8x7b/8x22b, Phi-4, Qwen3-8b/32b/30b-a3b/235b-a22b |
-| [**SGLang inference**](benchmark/sglang/README.md) | LLM Inference with SGLang on AMD Instinct GPUs | DeepSeek-R1-Distill-Qwen-32B, Kimi-K3 |
-| [**PyTorch training**](benchmark/pytorch_train/README.md) | Train LLMs on AMD Instinct GPUs using AMD's Primus | Llama 2/3/3.1/3.2/3.3/4, GPT-OSS 20B/120B, Qwen2/2.5/3, Flux, SDXL, DLRM, and others |
-| [**PyTorch inference**](benchmark/pytorch_inference/README.md) | Inference recipes for Multimodal, video and vision transformer models | Mochi video, Chai-1, CLIP (ViT-B-32), Wan2.1, Janus-Pro-7B, HunyuanVideo |
-| [**Megatron-LM training**](benchmark/megatron_lm/README.md) | Train LLMs on AMD Instinct GPUs using ROCm Megatron-LM | Llama 2 7B/70B, Llama 3/3.1 8B/70B, Llama 3.3 70B, DeepSeek-V2-lite, DeepSeek-V3, Mixtral 8x7B/8x22B, Qwen 2.5 7B/72B |
-| [**MPT-30B training (llm-foundry)**](benchmark/llm-foundry/mpt-30b/README.md) | LLM Training for Mosaic Pretrained Transformer (MPT) models using llm-foundry | MPT-30B |
-| [**PyTorch PEFT/FSDP fine-tuning**](scripts/pytorch_train/HF_PEFT_FSDP/README.md) | Finetuning a HF model with LoRA approach & FSDP strategy | Llama-2-70b-chat-hf |
-| [**Large EP microbenchmark**](scripts/large-ep-benchmark/README.md) | MoE Large Expert Paralellism with MoRI-EP & DeepEP communication microbenchmarks | no specific models |
-| [**vLLM disaggregated P/D inference**](scripts/vllm_dissag/README.MD) | Distributed Inference P/D disaggregation with vLLM (Default, MoRI EP, DeepEP) | DeepSeek-R1, DeepSeek-V3, DeepSeek-V3-5layer, amd-Llama-3.3-70B-Instruct-FP8-KV, Llama-3.1-405B-Instruct-FP8-KV, gpt-oss-120b |
-| [**SGLang disaggregated P/D inference**](scripts/sglang_disagg/README.MD) | Distributed Inference P/D disaggregation with SGLang (MoRI IO, Mooncake) | Llama-3.1-8B, Qwen3-32B, Llama-3.3-70B-FP8, Llama-3.1-405B-FP8, Mixtral-8x7B, DeepSeek-V3, DeepSeek-R1 |
-| [**SGLang disaggregated P/D inference with WideEP/LargeEP**](scripts/sglang_disagg/README.MD) | Distributed Inference P/D disaggregation with SGLang with WideEP/LargeEP | DeepSeek-V3, DeepSeek-R1 |
-| [**KVCache Transfer Bench**](scripts/kvcache_transfer_bench/README.md) | Inter-node Transfer Benchmark | no specific models |
+| [Kimi-K3 inference](benchmark/kimi_k3/README.md) | Kimi-K3 (2.8T) inference on MI350X/MI355X with vLLM, SGLang, and ATOM | [moonshotai/Kimi-K3](https://huggingface.co/moonshotai/Kimi-K3) |
+| [xDiT diffusion inference](benchmark/xdit/README.md) | Diffusion Transformer inference using xDiT | FLUX.1, FLUX.1 Kontext, FLUX.2, FLUX.2 Klein, HunyuanVideo, HunyuanVideo 1.5, LTX-2, Stable Diffusion 3.5, Wan 2.1, Wan 2.2, Z-Image Turbo |
+| [JAX MaxText training](benchmark/jax_maxtext/README.md) | Train LLMs on AMD Instinct GPUs using JAX MaxText | Llama 2 7B/70B, Llama 3/3.1 8B/70B, Llama 3.1 405B, Llama 3.3 70B, DeepSeek-V2-lite 16B, Mixtral-8x7B |
+| [Primus training](benchmark/primus/README.md) | Train LLMs on AMD Instinct GPUs using AMD's Primus | Llama 2/3/3.1/3.2/3.3/4, GPT-OSS 20B/120B, Qwen2/2.5/3, Flux, SDXL, DLRM, and others |
+| [vLLM inference](benchmark/vllm/README.md) | LLM inference with vLLM on AMD Instinct GPUs | DeepSeek-R1, gpt-oss-20b/120b, Kimi-K3, Llama-2-70b, Llama-3.1-8b/405b, Llama-3.3-70b, Llama-4-Scout/Maverick, Mixtral-8x7b/8x22b, Phi-4, Qwen3-8b/32b/30b-a3b/235b-a22b |
+| [SGLang inference](benchmark/sglang/README.md) | LLM inference with SGLang on AMD Instinct GPUs | DeepSeek-R1-Distill-Qwen-32B, Kimi-K3 |
+| [PyTorch inference](benchmark/pytorch_inference/README.md) | Inference recipes for multimodal, video, and vision transformer models | Mochi video, Chai-1, CLIP (ViT-B-32), Wan2.1, Janus-Pro-7B, HunyuanVideo |
+
+### Supporting scripts
+
+These directories hold run scripts and, where noted, their own documentation. They are not full benchmark write-ups.
+
+| Script directory | Description |
+|------------------|-------------|
+| `scripts/pytorch_train` | PyTorch training runs, benchmark setup and report helpers |
+| `scripts/large-ep-benchmark` | Expert parallelism (EP) microbenchmarks for mixture-of-experts (MoE) models using MoRI-EP and DeepEP communication backends. See its `README.md`. |
+| `scripts/kvcache_transfer_bench` | Inter-node key-value (KV) cache transfer benchmark. See its `README.md`. |
+| `scripts/sglang_disagg` | SGLang prefill/decode (P/D) disaggregation, including MoRI IO and Mooncake backends, and WideEP/LargeEP variants |
+| `scripts/vllm_dissag` | vLLM prefill/decode disaggregation (default, MoRI EP, DeepEP) |
+| `scripts/atom` | ATOM quantized inference runs |
+| `scripts/huggingface_bert`, `scripts/huggingface_gpt2` | Hugging Face BERT and GPT-2 runs |
+| `scripts/pyt_huggingface_diffusers`, `scripts/pyt_xdit`, `scripts/mochi`, `scripts/pyt_hy_video`, `scripts/pyt_wan2.1_inference`, `scripts/pyt_janus_pro_inference`, `scripts/pyt_clip_inference`, `scripts/pyt_chai1_inference` | Diffusion, video, and vision model runs |
+| `scripts/ncf`, `scripts/Primus`, `scripts/primus_train`, `scripts/dummy` | Additional training and example workloads |
 
 ## Table of Contents
 
@@ -41,42 +50,48 @@ Below are blueprints of supported models along with their documentation.
   - [Model Configuration](#model-configuration)
   - [Docker Setup](#docker-setup)
   - [Script Implementation](#script-implementation)
+  - [Performance Reporting](#performance-reporting)
 - [Environment Variables](#environment-variables)
-- [License](#license)
+- [Disclaimer](#disclaimer)
 
 ## Prerequisites
 
-- Docker installed and running
-- Python 3.9 or higher
-- GPU drivers (AMD ROCm or NVIDIA CUDA)
+- Docker installed and running, with GPU access from inside containers on the host
+- An AMD Instinct GPU host with ROCm drivers installed
+- Python available on the host for the helper scripts in this repository
+- `madengine` installed separately (see below); `madengine run` does not work without it
 
 ## Quick Start
 
-1. **Clone the repository**:
+1. Clone the repository. The default branch is `develop`:
+
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/awdemos/MAD.git
    cd MAD
+   git checkout develop
    ```
 
-2. **Install dependencies**:
+2. Install the Python dependencies used by the helper scripts:
+
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Run a model**:
+3. Install the `madengine` command line tool from its own repository, [ROCm/madengine](https://github.com/ROCm/madengine/), and follow the install instructions there.
+
+4. Run a model:
+
    ```bash
    madengine run --tags pyt_huggingface_bert
    ```
-
-
 
 ## Usage Guide
 
 ### Running Models
 
-The madengine CLI [ROCm/madengine](https://github.com/ROCm/madengine/) provides a simple interface for running models locally. All models defined in `models.json` can be executed on a Docker host to collect performance results.
+The `madengine` CLI provides a simple interface for running models locally. All models defined in `models.json` can be executed on a Docker host to collect performance results.
 
-**Please note that support of running models using tools/run_models.py is no longer recommended, and tools/run_models.py will be removed from MAD repo soon.**
+Running models through `tools/run_models.py` is no longer recommended; use `madengine` instead.
 
 #### Basic Usage
 
@@ -101,22 +116,22 @@ madengine run [OPTIONS]
 
 For each model, MAD performs the following steps:
 
-1. 🔨 **Build**: Creates Docker image named `ci-$(model_name)`
-2. 🚀 **Start**: Launches container named `container_$(model_name)`
-3. 📥 **Clone**: Downloads model repository from specified URL
-4. ▶️ **Execute**: Runs the model script
-5. 📊 **Report**: Generates `perf.csv` and `perf.html`
+1. Build: creates a Docker image named `ci-$(model_name)`
+2. Start: launches a container named `container_$(model_name)`
+3. Clone: downloads the model repository from the specified URL
+4. Execute: runs the model script
+5. Report: generates `perf.csv` and `perf.html`
 
 ### Tag Functionality
 
-Tags allow you to run specific subsets of models based on their characteristics:
+Tags let you run a subset of models based on their characteristics:
 
-- **Framework tags**: `pyt`, `tf2`, `ort`
-- **Model tags**: `bert`, `gpt2`, `resnet50`
-- **Precision tags**: `fp16`, `fp32`
-- **Custom tags**: Any tag defined in `models.json`
+- Framework tags: `pyt`, `tf2`, `ort`
+- Model tags: `bert`, `gpt2`, `resnet50`
+- Precision tags: `fp16`, `fp32`
+- Custom tags: any tag defined in `models.json`
 
-#### Examples
+Examples:
 
 ```bash
 # Run a specific model
@@ -131,45 +146,38 @@ madengine run --tags tf2 bert fp32
 
 ### Timeout Configuration
 
-Configure execution timeouts at multiple levels:
+Timeouts can be set at three levels:
 
-1. **Default**: 2 hours (7200 seconds)
-2. **Model-specific**: Set `timeout` field in `models.json`
-3. **Runtime override**: Use `--timeout` command line option
+1. Default: 2 hours (7200 seconds)
+2. Model-specific: set the `timeout` field in `models.json`
+3. Runtime override: use the `--timeout` command line option
 
-> **Note**: Setting timeout to `0` disables the timeout entirely.
+Setting the timeout to `0` disables it entirely.
 
 ### Debugging Options
-
-For troubleshooting and development:
 
 ```bash
 # See real-time logs
 madengine run --tags model_name --live-output
 
-# Keep container running for inspection
+# Keep the container running for inspection
 madengine run --tags model_name --keep-alive
 
 # Rebuild Docker images from scratch
 madengine run --tags model_name --clean-docker-cache
 ```
 
-> ⚠️ **Warning**: When using `--keep-alive`, you must manually stop and remove the container before running the same model again.
+When using `--keep-alive`, stop and remove the container manually before running the same model again.
 
 ## Contributing
 
 ### Adding New Models
 
-Follow these steps to add a new model to the MAD repository:
+#### Step 1: Create a Workload Name
 
-#### Step 1: Create Workload Name
+Follow the naming convention `{framework}_{project}_{workload}`.
 
-Follow the naming convention: `{framework}_{project}_{workload}`
-
-**Examples**:
-- `tf2_huggingface_gpt2`
-- `pyt_torchvision_resnet50`
-- `ort_onnx_bert`
+Examples: `tf2_huggingface_gpt2`, `pyt_torchvision_resnet50`, `ort_onnx_bert`.
 
 #### Step 2: Model Configuration
 
@@ -194,22 +202,24 @@ Add an entry to `models.json`:
 }
 ```
 
-#### Configuration Fields
+Configuration fields:
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| `name` | ✅ | Unique model identifier |
-| `url` | ✅ | Repository URL to clone |
-| `dockerfile` | ✅ | Path to Dockerfile |
-| `scripts` | ✅ | Path to script directory |
-| `n_gpus` | ✅ | Number of GPUs (`-1` for all available) |
-| `owner` | ✅ | Contact email |
-| `training_precision` | ✅ | Precision level (fp16, fp32, etc.) |
-| `tags` | ✅ | List of tags for categorization |
-| `data` | ❌ | Optional data path |
-| `timeout` | ❌ | Model-specific timeout override |
-| `multiple_results` | ❌ | CSV file for multiple results |
-| `args` | ❌ | Additional script arguments |
+| `name` | Yes | Unique model identifier |
+| `url` | Yes | Repository URL to clone |
+| `dockerfile` | Yes | Path to Dockerfile |
+| `scripts` | Yes | Path to script directory |
+| `n_gpus` | Yes | Number of GPUs (`-1` for all available) |
+| `owner` | Yes | Contact email |
+| `training_precision` | Yes | Precision level (fp16, fp32, and so on) |
+| `tags` | Yes | List of tags for categorization |
+| `data` | No | Optional data path |
+| `timeout` | No | Model-specific timeout override |
+| `multiple_results` | No | CSV file for multiple results |
+| `args` | No | Additional script arguments |
+
+Check the existing entries in `models.json` when in doubt; they are the working reference for what each field takes.
 
 #### Step 3: Docker Setup
 
@@ -280,15 +290,15 @@ echo "Generating performance metrics..."
 python3 report_metrics.py
 ```
 
-#### Performance Reporting
+### Performance Reporting
 
-**Single Result Format**:
+Single result:
+
 ```python
 print(f"performance: {throughput} examples/sec")
 ```
 
-**Multiple Results Format**:
-Create a CSV file with columns: `models,performance,metric`
+Multiple results: write a CSV file with the columns `models,performance,metric`.
 
 ```csv
 models,performance,metric
@@ -300,8 +310,6 @@ model_2,89.3,tokens/sec
 
 ### System Variables
 
-MAD provides system information through environment variables:
-
 | Variable | Description |
 |----------|-------------|
 | `MAD_SYSTEM_GPU_ARCHITECTURE` | Host GPU architecture |
@@ -309,17 +317,16 @@ MAD provides system information through environment variables:
 
 ### Model Variables
 
-Runtime model configuration:
-
 | Variable | Description |
 |----------|-------------|
 | `MAD_MODEL_NAME` | Model name from `models.json` |
 | `MAD_MODEL_NUM_EPOCHS` | Training epochs |
 | `MAD_MODEL_BATCH_SIZE` | Batch size |
 
-## DISCLAIMER
+## Disclaimer
 
-The information presented in this document is for informational purposes only and may contain technical inaccuracies, omissions, and typographical errors. The information contained herein is subject to change and may be rendered inaccurate for many reasons, including but not limited to product and roadmap changes, component and motherboard versionchanges, new model and/or product releases, product differences between differing manufacturers, software changes, BIOS flashes, firmware upgrades, or the like. Any computer system has risks of security vulnerabilities that cannot be completely prevented or mitigated.AMD assumes no obligation to update or otherwise correct or revise this information. However, AMD reserves the right to revise this information and to make changes from time to time to the content hereof without obligation of AMD to notify any person of such revisions or changes.THIS INFORMATION IS PROVIDED ‘AS IS.” AMD MAKES NO REPRESENTATIONS OR WARRANTIES WITH RESPECT TO THE CONTENTS HEREOF AND ASSUMES NO RESPONSIBILITY FOR ANY INACCURACIES, ERRORS, OR OMISSIONS THAT MAY APPEAR IN THIS INFORMATION. AMD SPECIFICALLY DISCLAIMS ANY IMPLIED WARRANTIES OF NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR ANY PARTICULAR PURPOSE. IN NO EVENT WILL AMD BE LIABLE TO ANY PERSON FOR ANY RELIANCE, DIRECT, INDIRECT, SPECIAL, OR OTHER CONSEQUENTIAL DAMAGES ARISING FROM THE USE OF ANY INFORMATION CONTAINED HEREIN, EVEN IF AMD IS EXPRESSLY ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. AMD, the AMD Arrow logo, and combinations thereof are trademarks of Advanced Micro Devices, Inc. Other product names used in this publication are for identification purposes only and may be trademarks of their respective companies.
+The information presented in this document is for informational purposes only and may contain technical inaccuracies, omissions, and typographical errors. The information contained herein is subject to change and may be rendered inaccurate for many reasons, including but not limited to product and roadmap changes, component and motherboard version changes, new model and/or product releases, product differences between differing manufacturers, software changes, BIOS flashes, firmware upgrades, or the like. Any computer system has risks of security vulnerabilities that cannot be completely prevented or mitigated. AMD assumes no obligation to update or otherwise correct or revise this information. However, AMD reserves the right to revise this information and to make changes from time to time to the content hereof without obligation of AMD to notify any person of such revisions or changes.
 
-© 2025 Advanced Micro Devices, Inc. All Rights Reserved.
+THIS INFORMATION IS PROVIDED "AS IS." AMD MAKES NO REPRESENTATIONS OR WARRANTIES WITH RESPECT TO THE CONTENTS HEREOF AND ASSUMES NO RESPONSIBILITY FOR ANY INACCURACIES, ERRORS, OR OMISSIONS THAT MAY APPEAR IN THIS INFORMATION. AMD SPECIFICALLY DISCLAIMS ANY IMPLIED WARRANTIES OF NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR ANY PARTICULAR PURPOSE. IN NO EVENT WILL AMD BE LIABLE TO ANY PERSON FOR ANY RELIANCE, DIRECT, INDIRECT, SPECIAL, OR OTHER CONSEQUENTIAL DAMAGES ARISING FROM THE USE OF ANY INFORMATION CONTAINED HEREIN, EVEN IF AMD IS EXPRESSLY ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. AMD, the AMD Arrow logo, and combinations thereof are trademarks of Advanced Micro Devices, Inc. Other product names used in this publication are for identification purposes only and may be trademarks of their respective companies.
 
+(c) 2025 Advanced Micro Devices, Inc. All Rights Reserved.
